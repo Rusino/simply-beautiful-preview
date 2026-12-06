@@ -10,6 +10,7 @@
   --pine-secondary: #344742;
   --lavender-accent: #C4C7E6;
   --lavender-soft: #E9EAF6;
+  --lavender-border: #9FA4D1;
   --accent-bronze: #7A5E3B;
   --hairline: #D6DDD9;
   --hairline-warm: #E3E0DA;
@@ -184,9 +185,11 @@ p {
   margin-bottom: 14px;
 }
 
-.hero .eyebrow {
-  background-color: var(--bg-eucalyptus);
+.hero .eyebrow,
+.page-hero .eyebrow {
+  background-color: var(--lavender-soft);
   color: var(--pine-deep);
+  border: 1px solid var(--lavender-accent);
   padding: 5px 14px;
   border-radius: var(--radius-pill);
   letter-spacing: 0.02em;
@@ -244,7 +247,7 @@ p {
 
 .btn-secondary:hover {
   border-color: var(--pine-deep);
-  background-color: var(--bg-eucalyptus);
+  background-color: var(--lavender-soft);
   color: var(--pine-deep);
 }
 
@@ -273,7 +276,7 @@ p {
   z-index: 90;
   background-color: rgba(247, 246, 244, 0.96);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--hairline-warm);
+  border-bottom: 1.5px solid var(--lavender-accent);
 }
 
 .header-inner {
@@ -423,6 +426,12 @@ p {
   border-bottom: 1px solid var(--hairline-warm);
 }
 
+.section-lavender {
+  background-color: var(--lavender-soft);
+  border-top: 1px solid var(--lavender-accent);
+  border-bottom: 1px solid var(--lavender-accent);
+}
+
 .section-header {
   display: flex;
   flex-wrap: wrap;
@@ -501,6 +510,7 @@ p {
   margin: 0;
   background-color: var(--bg-white);
   border: 1px solid var(--hairline-warm);
+  border-top: 3px solid var(--lavender-accent);
   border-radius: var(--radius-md);
   padding: 16px 16px 18px;
   box-shadow: 0 14px 36px rgba(16, 49, 43, 0.06);
@@ -560,6 +570,7 @@ p {
 .track-col {
   background: var(--bg-white);
   border: 1px solid var(--hairline);
+  border-top: 3px solid var(--lavender-accent);
   border-radius: var(--radius-md);
   padding: 28px 28px 20px;
 }
@@ -646,7 +657,7 @@ p {
 }
 
 .gallery-card:hover {
-  border-color: var(--hairline);
+  border-color: var(--lavender-accent);
   box-shadow: 0 8px 24px rgba(16, 49, 43, 0.06);
 }
 
@@ -686,8 +697,9 @@ p {
 .gallery-tag {
   font-size: 12px;
   font-weight: 500;
-  color: var(--pine-secondary);
-  background: var(--bg-eucalyptus);
+  color: var(--pine-deep);
+  background: var(--lavender-soft);
+  border: 1px solid var(--lavender-accent);
   padding: 2px 10px;
   border-radius: var(--radius-pill);
   white-space: nowrap;
@@ -731,7 +743,7 @@ p {
 
 .filter-chip:hover {
   border-color: var(--pine-deep);
-  background: var(--bg-eucalyptus);
+  background: var(--lavender-soft);
   color: var(--pine-deep);
 }
 
@@ -750,8 +762,11 @@ p {
 }
 
 .review-col {
-  padding-top: 18px;
-  border-top: 1.5px solid var(--pine-deep);
+  background: var(--bg-white);
+  border: 1px solid var(--lavender-accent);
+  border-top: 2px solid var(--pine-deep);
+  border-radius: var(--radius-md);
+  padding: 24px;
 }
 
 .stars {
@@ -812,9 +827,9 @@ p {
 
 .policy-note {
   padding: 16px 18px;
-  background: var(--bg-eucalyptus);
-  border: 1px solid var(--hairline);
-  border-left: 4px solid var(--lavender-accent);
+  background: var(--lavender-soft);
+  border: 1px solid var(--lavender-accent);
+  border-left: 4px solid var(--lavender-border);
   border-radius: var(--radius-md);
   font-size: 14px;
   color: var(--ink-charcoal);
@@ -849,7 +864,7 @@ p {
 /* Page header for subpages */
 .page-hero {
   padding: 44px 0 36px;
-  border-bottom: 1px solid var(--hairline-warm);
+  border-bottom: 1.5px solid var(--lavender-accent);
   background: var(--bg-white);
 }
 
@@ -945,9 +960,9 @@ p {
 
 /* Restorative callout */
 .restorative-band {
-  background: var(--bg-eucalyptus);
-  border: 1px solid var(--hairline);
-  border-left: 4px solid var(--lavender-accent);
+  background: var(--lavender-soft);
+  border: 1px solid var(--lavender-accent);
+  border-left: 4px solid var(--lavender-border);
   border-radius: var(--radius-md);
   padding: 28px;
   margin-top: 40px;
@@ -1162,7 +1177,7 @@ p {
 /* Footer */
 .site-footer {
   background: var(--bg-white);
-  border-top: 1px solid var(--hairline-warm);
+  border-top: 3px solid var(--lavender-accent);
   padding: 48px 0 84px;
   font-size: 14px;
   color: var(--ink-muted);
@@ -1264,9 +1279,9 @@ p {
 
 .deposit-box {
   padding: 14px 16px;
-  background: var(--bg-eucalyptus);
-  border: 1px solid var(--hairline);
-  border-left: 4px solid var(--lavender-accent);
+  background: var(--lavender-soft);
+  border: 1px solid var(--lavender-accent);
+  border-left: 4px solid var(--lavender-border);
   border-radius: var(--radius-sm);
   font-size: 14px;
   color: var(--ink-charcoal);
