@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Палитры медспа и PMU 2026 — Выбор цвета для Simply Beautiful by Katerina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F6F4;
+      --surface: #FFFFFF;
+      --eucalyptus: #E5EAE8;
+      --pine: #10312B;
+      --pine-hover: #0B241F;
+      --pine-soft: #344742;
+      --lavender: #C4C7E6;
+      --ink: #212526;
+      --muted: #4C5A56;
+      --hairline: #D6DDD9;
+      --hairline-warm: #E3E0DA;
+      --ok-bg: #E5EAE8;
+      --ok-ink: #10312B;
+      --warn-bg: #FAF2E6;
+      --warn-ink: #704310;
+      --avoid-bg: #FBECEC;
+      --avoid-ink: #8B1E1E;
+      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--pine-soft); text-underline-offset: 3px; }
+    a:hover { color: var(--pine); }
+
+    .announcement {
+      background: var(--lavender);
+      color: var(--pine);
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      padding: 8px 16px;
+      border-bottom: 1px solid rgba(16, 49, 43, 0.12);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .page-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--hairline-warm);
+      padding: 28px 0 20px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--pine-soft);
+      background: var(--eucalyptus);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      color: var(--pine);
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      line-height: 1.12;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 66ch;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--pine-soft);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--pine);
+      color: #FFFFFF;
+    }
+
+    .preview-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pine);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 999px;
+      transition: background-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .preview-link:hover {
+      background: var(--pine-hover);
+      color: #FFFFFF;
+    }
+
+    .tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 246, 244, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hairline-warm);
+    }
+
+    .tabs-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .tablist {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tablist::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--pine-soft);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--pine);
+      background: var(--eucalyptus);
+      color: var(--pine);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #FFFFFF;
+    }
+
+    .toast {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--pine);
+      color: #FFFFFF;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; }
+
+    main {
+      padding: 28px 0 64px;
+    }
+
+    .summary-banner {
+      background: var(--surface);
+      border: 1px solid var(--hairline-warm);
+      border-left: 4px solid var(--lavender);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .summary-banner strong { color: var(--pine); }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--hairline-warm);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card.is-selected {
+      border-color: var(--pine);
+      box-shadow: 0 12px 30px rgba(16, 49, 43, 0.08);
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--eucalyptus);
+      color: var(--pine);
+    }
+
+    .pill-lavender {
+      background: var(--lavender);
+      color: var(--pine);
+    }
+
+    .pill-avoid {
+      background: var(--avoid-bg);
+      color: var(--avoid-ink);
+    }
+
+    .pill-warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+
+    .card h2 {
+      font-size: 1.6rem;
+      line-height: 1.2;
+    }
+
+    .card-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .card-copy {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* Realistic mini-site preview */
+    .mini-site {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(16, 49, 43, 0.14);
+    }
+
+    .mini-band {
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mini-body {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    .mini-chip {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .mini-h {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.18;
+      margin-bottom: 8px;
+    }
+
+    .mini-p {
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 0 0 14px;
+      opacity: 0.88;
+    }
+
+    .mini-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mini-btn {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+
+    .mini-btn-outline {
+      border: 1px solid currentColor;
+      font-weight: 500;
+    }
+
+    .mini-side {
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .mini-side-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    /* Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .swatch-grid.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .swatch-btn {
+      text-align: left;
+      padding: 0;
+      border: 1px solid var(--hairline-warm);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+      font-family: var(--font-sans);
+    }
+
+    .swatch-btn:hover {
+      border-color: var(--pine);
+      transform: translateY(-1px);
+    }
+
+    .swatch-btn:active {
+      transform: scale(0.98);
+    }
+
+    .swatch-fill {
+      height: 44px;
+      width: 100%;
+      position: relative;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .copy-tag {
+      position: absolute;
+      right: 6px;
+      bottom: 5px;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: rgba(16, 49, 43, 0.78);
+      color: #FFFFFF;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .swatch-btn:hover .copy-tag { opacity: 1; }
+
+    .swatch-meta {
+      padding: 7px 9px;
+    }
+
+    .swatch-hex {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .swatch-role {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .site-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .site-name {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .site-name a {
+      color: var(--pine);
+      text-decoration: none;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .site-name a:hover {
+      border-bottom-color: var(--pine);
+    }
+
+    .site-fonts {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .site-fonts strong { color: var(--ink); }
+
+    .archetype-examples {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--pine-soft);
+      background: var(--bg);
+      border: 1px solid var(--hairline-warm);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin: 0;
+    }
+
+    .page-footer {
+      border-top: 1px solid var(--hairline-warm);
+      background: var(--surface);
+      padding: 24px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .mini-body { grid-template-columns: 1fr; }
+      .swatch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .swatch-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 540px) {
+      .mini-band-right { display: none; }
+      .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toast { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement" id="announcement-text"></div>
+
+  <header class="page-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <span class="eyebrow" id="eyebrow-text"></span>
+          <h1 id="page-title"></h1>
+          <p class="subtitle" id="page-subtitle"></p>
+        </div>
+        <div class="header-controls">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true">RU</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a class="preview-link" id="preview-cta" href="https://rusino.github.io/simply-beautiful-preview/" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="Sections">
+    <div class="container tabs-inner">
+      <div class="tablist" role="tablist">
+        <button type="button" class="tab-btn" role="tab" data-tab="katerina" aria-selected="true"></button>
+        <button type="button" class="tab-btn" role="tab" data-tab="national" aria-selected="false"></button>
+        <button type="button" class="tab-btn" role="tab" data-tab="local" aria-selected="false"></button>
+        <button type="button" class="tab-btn" role="tab" data-tab="archetypes" aria-selected="false"></button>
+      </div>
+      <span id="toast" class="toast" aria-live="polite"></span>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container" id="content"></div>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container footer-inner">
+      <span id="footer-left"></span>
+      <a id="footer-link" href="https://rusino.github.io/simply-beautiful-preview/" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+  </footer>
+
+  <script>
+    const PREVIEW_URL = "https://rusino.github.io/simply-beautiful-preview/";
+
+    const UI = {
+      ru: {
+        docTitle: "Палитры медспа и PMU 2026 — Выбор цвета для Simply Beautiful by Katerina",
+        announcement: "Подборка реальных цветовых палитр 2026 года · Подготовлено для Simply Beautiful by Katerina (Morrisville & Cary, NC)",
+        eyebrow: "Обзор 14 живых сайтов · Декабрь 2026",
+        title: "Модные цвета сайтов медспа и PMU в 2026 году",
+        subtitle: "Реальные цвета с 10 ведущих сайтов США/Канады и 4 ближайших студий в Cary и Raleigh. Нажми на любой цвет, чтобы скопировать его код (HEX).",
+        previewCta: "Открыть превью сайта →",
+        tabs: {
+          katerina: "Топ-3 для Simply Beautiful",
+          national: "Лидеры США и Канады (10)",
+          local: "Соседи в Cary и Raleigh (4)",
+          archetypes: "Что в тренде / что приелось"
+        },
+        top3Banner: "<strong>Главный вывод обзора:</strong> популярные статьи о трендах устарели — ведущие клиники и PMU-студии США почти ушли от «пудрово-розового» и «чёрно-золотого». В 2026 году лидируют <strong>глубокая хвоя на тёплом алебастре</strong> (SkinSpirit, JECT), <strong>тёплый лён + олива/эспрессо</strong> (Studio Sashiko, Skin Laundry) и <strong>спокойный navy на сливочном фоне</strong> (Heyday). Ниже — 3 готовых варианта, которые <em>не повторяют</em> ни одного конкурента в Cary и Raleigh и отлично читаются на телефонах.",
+        activeBadge: "Применено к превью сайта",
+        openInPalette: "Посмотреть превью сайта в этой палитре →",
+        contrastLabel: "Читаемость (WCAG)",
+        fontsLabel: "Шрифты",
+        copyHint: "копировать",
+        copiedPrefix: "Скопировано: ",
+        nationalIntro: "10 известных американских и канадских брендов эстетической медицины и PMU (декабрь 2026). Нажми на название, чтобы открыть их сайт, или на цвет, чтобы скопировать HEX.",
+        localIntro: "4 прямых конкурента по соседству в Cary и Raleigh, NC. Видно, какие цвета уже «заняты» в городе — так проще выбрать палитру, с которой Simply Beautiful сразу выделится.",
+        archetypesIntro: "Короткая шпаргалка по 4 актуальным цветовым направлениям 2026 года и сочетаниям, которых в Cary/Raleigh лучше избегать.",
+        miniStudio: "Simply Beautiful by Katerina · Morrisville / Cary, NC",
+        miniCred: "RN · 20+ лет медицинского опыта",
+        miniChip: "Permanent Makeup & Medical Aesthetics",
+        miniHeadline: "Natural Aesthetics & Permanent Makeup, Guided by 20+ Years of Nursing Precision.",
+        miniBody: "Private 1-on-1 studio in Morrisville. Soft powdered brows, lip blush, lash enhancement & medical aesthetics tailored to your features.",
+        miniCta1: "Book Consultation",
+        miniCta2: "View Gallery",
+        miniSideTitle: "Why clients choose Katerina",
+        miniSideItems: [
+          "• Licensed Registered Nurse (20+ yrs)",
+          "• Natural, true-to-tone healed results",
+          "• Private Cary / Morrisville suite"
+        ],
+        footerLeft: "Подготовлено для Катерины и её сына · Все 3 палитры проверены на высокий контраст для телефонов и экранов.",
+        footerLink: "Открыть живое превью Simply Beautiful →"
+      },
+      en: {
+        docTitle: "2026 Medspa & PMU Color Trends — Palette Guide for Simply Beautiful by Katerina",
+        announcement: "Curated 2026 Color Palette Guide · Prepared for Simply Beautiful by Katerina (Morrisville & Cary, NC)",
+        eyebrow: "Live Review of 14 Websites · December 2026",
+        title: "2026 Medspa & PMU Website Color Trends",
+        subtitle: "Actual colors used by 10 leading US/Canada aesthetics & PMU brands plus 4 local studios in Cary and Raleigh. Click any swatch to copy its HEX code.",
+        previewCta: "Open Site Preview →",
+        tabs: {
+          katerina: "Top 3 for Simply Beautiful",
+          national: "US & Canada Leaders (10)",
+          local: "Cary & Raleigh Neighbors (4)",
+          archetypes: "Trending vs. Overused"
+        },
+        top3Banner: "<strong>Key takeaway:</strong> generic design blogs are behind the curve — top US medspas and PMU studios have largely moved away from dusty pink and black-and-gold. Leading palettes in 2026 are <strong>deep botanical pine on warm alabaster</strong> (SkinSpirit, JECT), <strong>warm linen with olive &amp; espresso</strong> (Studio Sashiko, Skin Laundry), and <strong>editorial navy on soft cream</strong> (Heyday). Below are 3 ready-to-use palettes that <em>do not overlap</em> with any Cary/Raleigh neighbor and meet strict readability standards.",
+        activeBadge: "Active on Site Preview",
+        openInPalette: "View Live Site Preview in This Palette →",
+        contrastLabel: "Readability (WCAG)",
+        fontsLabel: "Typography",
+        copyHint: "copy",
+        copiedPrefix: "Copied: ",
+        nationalIntro: "10 leading US and Canadian medical aesthetics and PMU brands reviewed in December 2026. Click any brand name to visit their live site, or click any swatch to copy its HEX code.",
+        localIntro: "4 direct local competitors in Cary and Raleigh, NC. Seeing which colors are already claimed locally makes it easy for Simply Beautiful to stand out immediately.",
+        archetypesIntro: "A quick map of the 4 winning color directions in 2026 — and the clichés already crowded in Cary & Raleigh.",
+        miniStudio: "Simply Beautiful by Katerina · Morrisville / Cary, NC",
+        miniCred: "RN · 20+ Years Clinical Experience",
+        miniChip: "Permanent Makeup & Medical Aesthetics",
+        miniHeadline: "Natural Aesthetics & Permanent Makeup, Guided by 20+ Years of Nursing Precision.",
+        miniBody: "Private 1-on-1 studio in Morrisville. Soft powdered brows, lip blush, lash enhancement & medical aesthetics tailored to your features.",
+        miniCta1: "Book Consultation",
+        miniCta2: "View Gallery",
+        miniSideTitle: "Why clients choose Katerina",
+        miniSideItems: [
+          "• Licensed Registered Nurse (20+ yrs)",
+          "• Natural, true-to-tone healed results",
+          "• Private Cary / Morrisville suite"
+        ],
+        footerLeft: "Prepared for Katerina & family · All 3 recommended palettes pass high-contrast mobile readability checks.",
+        footerLink: "Open Simply Beautiful Live Preview →"
+      }
+    };
+
+    const KATERINA_TOP3 = [
+      {
+        selected: true,
+        badge: {
+          ru: "Вариант №1 · Лучший баланс RN-доверия и тихого люкса",
+          en: "Option #1 · Best Balance of RN Trust & Quiet Luxury"
+        },
+        title: {
+          ru: "Глубокая хвоя + пастельный штрих (Deep Pine & Alabaster)",
+          en: "Deep Pine & Alabaster + Soft Lavender Touch"
+        },
+        inspiredBy: {
+          ru: "Ориентир: SkinSpirit + JECT",
+          en: "Inspired by: SkinSpirit + JECT"
+        },
+        why: {
+          ru: "В Cary и Raleigh никто не использует глубокую хвою с деликатной лавандовой полосой (BodyLase — в сине-зелёном teal, Oasis — в чёрно-золотом, Preeya — в пыльной сливе). Белый медицинский верх на портрете Катерины и её светлые глаза в этой гамме выглядят безупречно, а тёплый алебастровый фон не искажает оттенки губ и бровей на фото до/после.",
+          en: "No competitor in Cary or Raleigh owns deep pine paired with a subtle lavender accent (BodyLase uses clinical teal, Oasis uses black & gold, Preeya uses dusty plum). Katerina's crisp white medical top and eyes look radiant here, and the warm alabaster background keeps before-and-after lip and brow tones completely accurate."
+        },
+        bg: "#F7F6F4",
+        surface: "#FFFFFF",
+        bandBg: "#C4C7E6",
+        bandText: "#10312B",
+        ink: "#212526",
+        heading: "#10312B",
+        ctaBg: "#10312B",
+        ctaText: "#FFFFFF",
+        softChipBg: "#E5EAE8",
+        softChipText: "#344742",
+        wcag: "8.1:1 – 15.5:1 (AA/AAA)",
+        swatches: [
+          { hex: "#F7F6F4", role: { ru: "Фон-алебастр", en: "Alabaster bg" } },
+          { hex: "#FFFFFF", role: { ru: "Карточки", en: "Cards" } },
+          { hex: "#10312B", role: { ru: "Хвоя CTA", en: "Deep Pine CTA" } },
+          { hex: "#E5EAE8", role: { ru: "Эвкалипт", en: "Eucalyptus" } },
+          { hex: "#C4C7E6", role: { ru: "Лаванда-штрих", en: "Soft Lavender" } }
+        ]
+      },
+      {
+        selected: false,
+        badge: {
+          ru: "Вариант №2 · Самый тёплый PMU-бутик 2026",
+          en: "Option #2 · Warmest 2026 PMU Boutique"
+        },
+        title: {
+          ru: "Тёплый лён, эспрессо и олива (Warm Linen & Olive-Sage)",
+          en: "Warm Linen, Espresso & Olive-Sage"
+        },
+        inspiredBy: {
+          ru: "Ориентир: Studio Sashiko + Skin Laundry",
+          en: "Inspired by: Studio Sashiko + Skin Laundry"
+        },
+        why: {
+          ru: "Объединяет главный стандарт элитных PMU-студий (тёплый лён + оливковый шалфей) и главный тёплый тренд 2026 года (эспрессо/мокко). Очень мягко подхватывает тёплый тон кожи, каштановые волосы и золотые детали на портрете Катерины — при этом полностью уходит от шаблонных розово-сливовых салонов.",
+          en: "Combines the gold-standard PMU studio palette (warm linen + olive sage) with 2026's mocha/espresso warmth. Harmonizes naturally with warm skin tones, chestnut hair, and gold accents in Katerina's portrait while steering clear of generic pink/plum salons."
+        },
+        bg: "#FBF8F1",
+        surface: "#FFFFFF",
+        bandBg: "#3C201D",
+        bandText: "#F6EDE4",
+        ink: "#252523",
+        heading: "#3C201D",
+        ctaBg: "#4A583D",
+        ctaText: "#FBF8F1",
+        softChipBg: "#F6EDE4",
+        softChipText: "#5E3217",
+        wcag: "7.2:1 – 14.5:1 (AAA)",
+        swatches: [
+          { hex: "#FBF8F1", role: { ru: "Тёплый лён", en: "Warm Linen" } },
+          { hex: "#F6EDE4", role: { ru: "Миндаль", en: "Almond Cream" } },
+          { hex: "#4A583D", role: { ru: "Олива CTA", en: "Olive CTA" } },
+          { hex: "#5E3217", role: { ru: "Каштан", en: "Chestnut" } },
+          { hex: "#3C201D", role: { ru: "Эспрессо", en: "Espresso" } }
+        ]
+      },
+      {
+        selected: false,
+        badge: {
+          ru: "Вариант №3 · Яркий журнальный контраст",
+          en: "Option #3 · Modern Editorial Contrast"
+        },
+        title: {
+          ru: "Сливочный, классический navy и тёплая терракота",
+          en: "Warm Ivory, Classic Navy & Soft Terracotta"
+        },
+        inspiredBy: {
+          ru: "Ориентир: Heyday + смягчённый Facile",
+          en: "Inspired by: Heyday + softened Facile"
+        },
+        why: {
+          ru: "Если хочется более заметного и живого цвета, но без крикливости: глубокий navy сразу читается как надёжность и 20+ лет медицинского стажа, сливочно-жёлтый бейдж добавляет дружелюбия, а приглушённая терракота (в тон натурального lip blush) выделяет кнопку записи.",
+          en: "Ideal if you want a livelier, more memorable color signature without feeling loud: deep navy signals 20+ years of medical reliability, soft butter-cream adds warmth, and muted lip-blush terracotta makes the booking button pop effortlessly."
+        },
+        bg: "#FFFCF8",
+        surface: "#FFFFFF",
+        bandBg: "#0F2A59",
+        bandText: "#FFFFFF",
+        ink: "#1D1D1F",
+        heading: "#0F2A59",
+        ctaBg: "#B93122",
+        ctaText: "#FFFFFF",
+        softChipBg: "#FCEAA8",
+        softChipText: "#0F2A59",
+        wcag: "6.0:1 – 15.7:1 (AA/AAA)",
+        swatches: [
+          { hex: "#FFFCF8", role: { ru: "Ваниль", en: "Warm Ivory" } },
+          { hex: "#0F2A59", role: { ru: "Navy бренд", en: "Classic Navy" } },
+          { hex: "#B93122", role: { ru: "Терракота CTA", en: "Terracotta CTA" } },
+          { hex: "#FCEAA8", role: { ru: "Сливочный", en: "Soft Butter" } },
+          { hex: "#1D1D1F", role: { ru: "Текст", en: "Ink" } }
+        ]
+      }
+    ];
+
+    const NATIONAL_SITES = [
+      {
+        name: "SkinSpirit",
+        url: "https://www.skinspirit.com/",
+        segment: { ru: "#1 сеть Botox & Filler в США", en: "#1 Botox & Filler network in the US" },
+        archetype: { ru: "Глубокая хвоя + лаванда", en: "Deep pine + lavender" },
+        fonts: "Noto Serif Display + Poppins",
+        verdict: {
+          ru: "Эталон медицинского тихого люкса: строгий хвойно-изумрудный цвет кнопок и неожиданная лавандовая верхняя полоса делают сайт свежим, а не больничным.",
+          en: "The benchmark for medical quiet luxury: crisp deep-pine CTAs paired with a light lavender top bar feel fresh and boutique rather than clinical."
+        },
+        swatches: [
+          { hex: "#FFFFFF", role: { ru: "Фон", en: "Canvas" } },
+          { hex: "#F7F6F4", role: { ru: "Алебастр", en: "Alabaster" } },
+          { hex: "#10312B", role: { ru: "CTA / бренд", en: "Pine CTA" } },
+          { hex: "#C4C7E6", role: { ru: "Лаванда", en: "Lavender" } }
+        ]
+      },
+      {
+        name: "JECT",
+        url: "https://ject.us/",
+        segment: { ru: "NYC / LA / Miami / Palm Beach", en: "NYC / LA / Miami / Palm Beach" },
+        archetype: { ru: "Хвоя + минеральный камень", en: "Pine + eucalyptus stone" },
+        fonts: "Blacker Pro Display + Avenir",
+        verdict: {
+          ru: "Максимально спокойный и дорогой редакционный медспа: серо-зелёная хвоя + эвкалиптовый туман на белом фоне. Отлично подчёркивает доверие к RN.",
+          en: "Calm, high-trust editorial medspa aesthetic: muted evergreen slate and eucalyptus mist on crisp white. Reinforces RN expertise."
+        },
+        swatches: [
+          { hex: "#FFFFFF", role: { ru: "Фон", en: "Canvas" } },
+          { hex: "#E5EAE8", role: { ru: "Эвкалипт", en: "Eucalyptus" } },
+          { hex: "#EFEBE9", role: { ru: "Тёплый камень", en: "Warm Stone" } },
+          { hex: "#344742", role: { ru: "CTA / хвоя", en: "Slate Pine" } },
+          { hex: "#212526", role: { ru: "Текст", en: "Charcoal" } }
+        ]
+      },
+      {
+        name: "Formula Fig",
+        url: "https://formulafig.com/",
+        segment: { ru: "High-tech facial bars (LA / Toronto)", en: "High-tech facial bars (LA / Toronto)" },
+        archetype: { ru: "Ботанический изумруд + белый", en: "Botanical emerald + white" },
+        fonts: "FFSans",
+        verdict: {
+          ru: "Ультрасовременный, запоминающийся изумрудный зелёный — выглядит как фэшн-клиника нового поколения и мгновенно отстраивается от бежевых сайтов.",
+          en: "Sharp, ultra-modern botanical green — reads like a next-generation skin bar and stands out immediately from beige templates."
+        },
+        swatches: [
+          { hex: "#FFFFFF", role: { ru: "Фон", en: "Canvas" } },
+          { hex: "#F4F4F4", role: { ru: "Поверхность", en: "Surface" } },
+          { hex: "#024A22", role: { ru: "CTA / изумруд", en: "Emerald CTA" } },
+          { hex: "#047223", role: { ru: "Акцент", en: "Accent" } },
+          { hex: "#1A1A1A", role: { ru: "Текст", en: "Ink" } }
+        ]
+      },
+      {
+        name: "Studio Sashiko",
+        url: "https://studiosashiko.com/",
+        segment: { ru: "Культовая PMU-студия (US / Canada)", en: "Iconic PMU studio (US / Canada)" },
+        archetype: { ru: "Тёплый лён + олива", en: "Warm linen + olive" },
+        fonts: "WT Monarch + Nimbus Sans Extended",
+        verdict: {
+          ru: "Золотой стандарт именно для перманентного макияжа: тёплый льняной фон не искажает оттенки кожи и губ на макро-фото, а оливковые акценты выглядят деликатно и дорого.",
+          en: "The gold standard specifically for PMU: warm linen keeps macro brow and lip photography color-accurate while olive-sage feels refined."
+        },
+        swatches: [
+          { hex: "#FBF8F1", role: { ru: "Тёплый лён", en: "Warm Linen" } },
+          { hex: "#E6E3DC", role: { ru: "Овёс / камень", en: "Oat Stone" } },
+          { hex: "#6D7B5B", role: { ru: "CTA / олива", en: "Olive CTA" } },
+          { hex: "#252523", role: { ru: "Эспрессо-уголь", en: "Charcoal" } }
+        ]
+      },
+      {
+        name: "Skin Laundry",
+        url: "https://www.skinlaundry.com/",
+        segment: { ru: "Лазерные клиники (US / UK / Dubai)", en: "Laser facial clinics (US / UK / Dubai)" },
+        archetype: { ru: "Эспрессо + миндальный крем", en: "Espresso + almond cream" },
+        fonts: "Apris + Articulat CF",
+        verdict: {
+          ru: "Главный тёплый тренд 2025–2026 (Mocha / шоколад + миндальный крем). Глубоко и уютно без мрачности, плюс крошечный лаймовый штрих в деталях.",
+          en: "Captures the 2025–2026 mocha & espresso wave: warm depth without feeling heavy, finished with a tiny modern lime micro-accent."
+        },
+        swatches: [
+          { hex: "#F6EDE4", role: { ru: "Миндаль-крем", en: "Almond Cream" } },
+          { hex: "#5E3217", role: { ru: "Каштан", en: "Chestnut" } },
+          { hex: "#3C201D", role: { ru: "Эспрессо", en: "Espresso" } },
+          { hex: "#1A1312", role: { ru: "CTA / обсидиан", en: "Obsidian CTA" } },
+          { hex: "#CDF765", role: { ru: "Микро-акцент", en: "Micro-accent" } }
+        ]
+      },
+      {
+        name: "Alchemy 43",
+        url: "https://alchemy43.com/",
+        segment: { ru: "Бутик-инъекции (LA / NYC / Dallas)", en: "Boutique injectables (LA / NYC / Dallas)" },
+        archetype: { ru: "Песок + петроль и мёд", en: "Sand + petrol & honey" },
+        fonts: "Freight Neo Pro + Work Sans",
+        verdict: {
+          ru: "Вопреки старым статьям, сегодня это не розовый сайт: глубокий петроль + тёплый лён и медово-янтарный акцент на карточках.",
+          en: "Contrary to older design blogs, Alchemy 43 is no longer blush-pink: deep petrol teal on warm linen with honey-gold highlights."
+        },
+        swatches: [
+          { hex: "#FAF7F3", role: { ru: "Лён", en: "Linen" } },
+          { hex: "#F0E7DE", role: { ru: "Песок", en: "Sand" } },
+          { hex: "#27494E", role: { ru: "Петроль", en: "Petrol" } },
+          { hex: "#E59E42", role: { ru: "Медовый CTA", en: "Honey CTA" } },
+          { hex: "#12181F", role: { ru: "Чернила", en: "Ink" } }
+        ]
+      },
+      {
+        name: "Peachy",
+        url: "https://peachystudio.com/",
+        segment: { ru: "Botox-студии (NYC / DC / Charlotte)", en: "Botox studios (NYC / DC / Charlotte)" },
+        archetype: { ru: "Галерейный монохром", en: "Gallery monochrome" },
+        fonts: "Gordita",
+        verdict: {
+          ru: "Вопреки названию, персикового в интерфейсе нет: идеально белый + графитовые кнопки в стиле Apple, а тепло задают только интерьеры и портреты.",
+          en: "Despite its name, the UI uses zero peach: Apple-clean white and graphite while warm photography carries all the color."
+        },
+        swatches: [
+          { hex: "#FFFFFF", role: { ru: "Фон", en: "Canvas" } },
+          { hex: "#F2F2F2", role: { ru: "Светло-серый", en: "Light Gray" } },
+          { hex: "#1D1D1F", role: { ru: "CTA / графит", en: "Graphite CTA" } },
+          { hex: "#007E70", role: { ru: "Микро-бейдж", en: "Micro-badge" } }
+        ]
+      },
+      {
+        name: "Heyday Skincare",
+        url: "https://www.heydayskincare.com/",
+        segment: { ru: "Сеть facial-студий США", en: "US facial studio network" },
+        archetype: { ru: "Navy + сливочный + лёд", en: "Navy + butter + sky" },
+        fonts: "SunsetGothic",
+        verdict: {
+          ru: "Дружелюбный, журнальный и современный баланс: глубокий синий даёт чувство надёжности, а сливочный и светло-голубой снимают тревогу перед процедурой.",
+          en: "Approachable, modern editorial balance: deep navy signals trust while butter-yellow and cool sky make treatments feel welcoming."
+        },
+        swatches: [
+          { hex: "#FFFCF8", role: { ru: "Ваниль", en: "Ivory" } },
+          { hex: "#0F2A59", role: { ru: "Navy", en: "Classic Navy" } },
+          { hex: "#025C85", role: { ru: "Океан CTA", en: "Ocean CTA" } },
+          { hex: "#B6EBF9", role: { ru: "Голубой лёд", en: "Ice Sky" } },
+          { hex: "#FCEAA8", role: { ru: "Сливочный", en: "Butter" } }
+        ]
+      },
+      {
+        name: "OVME",
+        url: "https://ovme.com/",
+        segment: { ru: "Сеть медспа-студий США", en: "US medspa studio network" },
+        archetype: { ru: "Крем + небесный и кобальт", en: "Cream + sky & cobalt" },
+        fonts: "DM Sans + LeifSN",
+        verdict: {
+          ru: "Свежий уход от тёмного люкса в сторону тёплого крема, небесно-голубого и заметной кобальтовой кнопки записи.",
+          en: "A notable pivot away from dark-mode luxury toward warm cream, soft sky blue, and bright cobalt booking accents."
+        },
+        swatches: [
+          { hex: "#FFF0E1", role: { ru: "Тёплый крем", en: "Warm Cream" } },
+          { hex: "#D8EBFF", role: { ru: "Небесный", en: "Sky Tint" } },
+          { hex: "#3796FA", role: { ru: "Кобальт CTA", en: "Cobalt CTA" } },
+          { hex: "#46585C", role: { ru: "Сланец", en: "Slate" } },
+          { hex: "#C8D5BA", role: { ru: "Шалфей", en: "Sage" } }
+        ]
+      },
+      {
+        name: "Facile",
+        url: "https://facileskin.com/",
+        segment: { ru: "Клиника дерматологов LA + skincare", en: "LA dermatology clinic + skincare" },
+        archetype: { ru: "Пергамент + алый акцент", en: "Parchment + poppy red" },
+        fonts: "Syne",
+        verdict: {
+          ru: "Смелый журнальный подход для молодой аудитории: маковый алый на тёплом пергаменте мгновенно запоминается, но для камерной RN-студии его лучше смягчать.",
+          en: "Bold DTC-style palette for a younger crowd: poppy red on parchment is unforgettable, though softer terracotta fits a private RN studio better."
+        },
+        swatches: [
+          { hex: "#F8F7F3", role: { ru: "Пергамент", en: "Parchment" } },
+          { hex: "#F93822", role: { ru: "Алый CTA", en: "Poppy CTA" } },
+          { hex: "#872E1C", role: { ru: "Терракота", en: "Terracotta" } },
+          { hex: "#DBE9EA", role: { ru: "Мята-лёд", en: "Ice Mint" } },
+          { hex: "#D79A2B", role: { ru: "Охра", en: "Ochre" } }
+        ]
+      }
+    ];
+
+    const LOCAL_SITES = [
+      {
+        name: "BodyLase Med Spa",
+        url: "https://getbodylase.com/",
+        segment: { ru: "Крупнейший медспа Cary / Raleigh", en: "Largest medspa in Cary / Raleigh" },
+        archetype: { ru: "Занято: клинический teal + мята", en: "Claimed: clinical teal + mint" },
+        fonts: "Public Sans",
+        verdict: {
+          ru: "Холодный сине-зелёный (teal) уже прочно ассоциируется с крупнейшим местным игроком — поэтому уход в глубокую хвою с тёплым алебастром сразу отстраивает Катерину.",
+          en: "Clinical blue-green teal is already owned by the biggest local medspa — shifting to deep botanical pine + warm alabaster gives Simply Beautiful instant differentiation."
+        },
+        swatches: [
+          { hex: "#FFFFFF", role: { ru: "Фон", en: "Canvas" } },
+          { hex: "#003646", role: { ru: "Тёмный петроль", en: "Deep Petrol" } },
+          { hex: "#166764", role: { ru: "Teal CTA", en: "Teal CTA" } },
+          { hex: "#B7EBD6", role: { ru: "Мята", en: "Mint" } },
+          { hex: "#F4D8CD", role: { ru: "Пудра", en: "Blush" } }
+        ]
+      },
+      {
+        name: "Preeya Permanent Makeup",
+        url: "https://www.permanentmakeupraleigh.com/",
+        segment: { ru: "Прямой PMU-конкурент в Raleigh", en: "Direct PMU competitor in Raleigh" },
+        archetype: { ru: "Занято: айвори + пыльная слива", en: "Claimed: ivory + dusty plum" },
+        fonts: "DM Sans",
+        verdict: {
+          ru: "Пыльная слива на кремовом фоне уже занята прямым PMU-конкурентом в Raleigh — в розово-сливовой гамме студии легко перепутать.",
+          en: "Dusty plum on cream is already claimed by a direct PMU rival in Raleigh — going mauve/plum risks blending together."
+        },
+        swatches: [
+          { hex: "#FBFAF9", role: { ru: "Айвори", en: "Ivory" } },
+          { hex: "#F6F3EE", role: { ru: "Кремовый", en: "Cream" } },
+          { hex: "#7A5266", role: { ru: "Слива CTA", en: "Plum CTA" } },
+          { hex: "#3B302B", role: { ru: "Эспрессо", en: "Espresso" } },
+          { hex: "#9B7E6E", role: { ru: "Тауп", en: "Taupe" } }
+        ]
+      },
+      {
+        name: "Oasis Medaesthetics",
+        url: "https://oasismedaesthetics.com/",
+        segment: { ru: "Прямой медспа-конкурент в Cary", en: "Direct medspa competitor in Cary" },
+        archetype: { ru: "Занято: чёрный + золото", en: "Claimed: black + gold" },
+        fonts: "Cormorant Garamond + Montserrat",
+        verdict: {
+          ru: "Классическая схема «чёрный + блестящее золото» уже занята соседом в Cary и визуально утяжеляет реальные фото до/после.",
+          en: "The older black-and-gold luxury look is already taken right in Cary and makes real before-and-after skin photos feel heavier."
+        },
+        swatches: [
+          { hex: "#FFFFFF", role: { ru: "Белый", en: "White" } },
+          { hex: "#FAEBD7", role: { ru: "Античный крем", en: "Antique Cream" } },
+          { hex: "#9D6F08", role: { ru: "Золото CTA", en: "Gold CTA" } },
+          { hex: "#000000", role: { ru: "Чёрный", en: "Black" } }
+        ]
+      },
+      {
+        name: "The Permanent Makeup Studio NC",
+        url: "https://www.thepermanentmakeupstudionc.com/",
+        segment: { ru: "Прямой PMU-конкурент в Cary", en: "Direct PMU competitor in Cary" },
+        archetype: { ru: "Занято: тёплый беж + графит", en: "Claimed: warm beige + graphite" },
+        fonts: "Questrial + Syne + Arial",
+        verdict: {
+          ru: "Типовой бежево-графитовый шаблон с песочными вставками — не подчёркивает медицинский опыт и выглядит как обычный салон.",
+          en: "Standard beige-and-graphite template — doesn't convey medical precision or separate an RN-led practice from a typical salon."
+        },
+        swatches: [
+          { hex: "#FFF8F1", role: { ru: "Светлый беж", en: "Light Beige" } },
+          { hex: "#E0BE9A", role: { ru: "Песок", en: "Sand" } },
+          { hex: "#5B4D43", role: { ru: "Кофейный", en: "Coffee" } },
+          { hex: "#282626", role: { ru: "Графит CTA", en: "Graphite CTA" } }
+        ]
+      }
+    ];
+
+    const ARCHETYPES = [
+      {
+        kind: "ok",
+        status: { ru: "В тренде 2026", en: "Trending in 2026" },
+        title: {
+          ru: "1. Глубокая хвоя / ботанический изумруд + светлый алебастр",
+          en: "1. Deep Pine / Botanical Emerald + Warm Alabaster"
+        },
+        examples: "SkinSpirit (#10312B + #C4C7E6) · JECT (#344742 + #E5EAE8) · Formula Fig (#024A22)",
+        note: {
+          ru: "Главный лидер среди дорогих американских медспа. Выглядит одновременно по-медицински чисто и по-бутиковому дорого — и свободен в Cary/Raleigh.",
+          en: "The #1 direction among premium US medspas. Feels clinically trustworthy and boutique at the same time — and unclaimed in Cary/Raleigh."
+        }
+      },
+      {
+        kind: "ok",
+        status: { ru: "В тренде 2026", en: "Trending in 2026" },
+        title: {
+          ru: "2. Тёплый лён + эспрессо / оливковый шалфей",
+          en: "2. Warm Linen + Espresso / Olive-Sage"
+        },
+        examples: "Studio Sashiko (#FBF8F1 + #6D7B5B) · Skin Laundry (#F6EDE4 + #5E3217 + #3C201D)",
+        note: {
+          ru: "Лучший выбор для чистого PMU-фокуса: тёплый светлый фон идеально передаёт естественный цвет кожи, бровей и губ на макро-фото.",
+          en: "The favorite among top PMU studios: warm light backgrounds flatter natural skin, brow, and lip tones without color cast."
+        }
+      },
+      {
+        kind: "warn",
+        status: { ru: "В тренде (смягчать)", en: "Trending (best softened)" },
+        title: {
+          ru: "3. Сливочный + классический navy или коралловый акцент",
+          en: "3. Soft Cream + Classic Navy or Coral Accent"
+        },
+        examples: "Heyday (#0F2A59 + #FCEAA8 + #B6EBF9) · OVME (#3796FA + #FFF0E1) · Facile (#F93822)",
+        note: {
+          ru: "Отлично работает на запоминаемость и молодую аудиторию; для камерной RN-студии лучше смягчать яркость и оставлять благородный navy.",
+          en: "Great for brand recall and approachability; for a solo RN studio, pairing deep navy with a softened terracotta works best."
+        }
+      },
+      {
+        kind: "warn",
+        status: { ru: "Нужна журнальная съёмка", en: "Requires editorial photography" },
+        title: {
+          ru: "4. Галерейный монохром (чистый белый + графит)",
+          en: "4. Gallery Monochrome (Pure White + Graphite)"
+        },
+        examples: "Peachy (#FFFFFF + #1D1D1F)",
+        note: {
+          ru: "Очень стильно, но требует дорогой журнальной фотосессии всего кабинета — с обычными коллажами до/после выглядит суховато.",
+          en: "Ultra-clean, but relies heavily on magazine-level interior photography — looks sparse alongside typical clinical before/after grids."
+        }
+      },
+      {
+        kind: "avoid",
+        status: { ru: "Занято рядом / приелось", en: "Crowded locally / dated" },
+        title: {
+          ru: "Что лучше НЕ брать для Simply Beautiful",
+          en: "What to Avoid for Simply Beautiful"
+        },
+        examples: "Black + Gold (Oasis Cary) · Clinical Teal (BodyLase Cary/Raleigh) · Dusty Plum (Preeya Raleigh) · Heavy Dark Mode",
+        note: {
+          ru: "Тёмный фон визуально искажает пигмент губ и бровей на фото, а teal, чёрно-золотой и пыльная слива уже разобраны ближайшими соседями.",
+          en: "Dark backgrounds distort subtle lip and brow pigment tones, while teal, black-and-gold, and dusty plum are already taken by nearby competitors."
+        }
+      }
+    ];
+
+    let currentLang = "ru";
+    let currentTab = "katerina";
+    let toastTimer;
+
+    function t(obj) {
+      return typeof obj === "string" ? obj : obj[currentLang];
+    }
+
+    function copyHex(hex) {
+      if (navigator.clipboard) navigator.clipboard.writeText(hex).catch(() => {});
+      const el = document.getElementById("toast");
+      el.textContent = UI[currentLang].copiedPrefix + hex;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1500);
+    }
+
+    function renderSwatches(swatches) {
+      const cls = swatches.length === 4 ? "swatch-grid cols-4" : "swatch-grid";
+      return `<div class="${cls}">` + swatches.map(s => `
+        <button type="button" class="swatch-btn" onclick="copyHex('${s.hex}')" aria-label="Copy ${s.hex}">
+          <div class="swatch-fill" style="background:${s.hex}">
+            <span class="copy-tag">${UI[currentLang].copyHint}</span>
+          </div>
+          <div class="swatch-meta">
+            <div class="swatch-hex">${s.hex}</div>
+            <div class="swatch-role">${t(s.role)}</div>
+          </div>
+        </button>
+      `).join("") + `</div>`;
+    }
+
+    function renderTop3() {
+      const u = UI[currentLang];
+      return `
+        <div class="summary-banner">${u.top3Banner}</div>
+        <div class="stack">
+          ${KATERINA_TOP3.map(p => `
+            <article class="card ${p.selected ? "is-selected" : ""}">
+              <div class="card-top">
+                <div>
+                  <div class="badge-row">
+                    <span class="pill">${t(p.badge)}</span>
+                    ${p.selected ? `<span class="pill pill-lavender">${u.activeBadge}</span>` : ""}
+                  </div>
+                  <h2>${t(p.title)}</h2>
+                  <div class="card-meta">${t(p.inspiredBy)} · ${u.contrastLabel}: ${p.wcag}</div>
+                </div>
+                ${p.selected ? `<a class="preview-link" href="${PREVIEW_URL}" target="_blank" rel="noopener noreferrer">${u.openInPalette}</a>` : ""}
+              </div>
+
+              <p class="card-copy">${t(p.why)}</p>
+
+              <div class="mini-site" style="background:${p.bg}; color:${p.ink}">
+                <div class="mini-band" style="background:${p.bandBg}; color:${p.bandText}">
+                  <span>${u.miniStudio}</span>
+                  <span class="mini-band-right">${u.miniCred}</span>
+                </div>
+                <div class="mini-body">
+                  <div>
+                    <span class="mini-chip" style="background:${p.softChipBg}; color:${p.softChipText}">${u.miniChip}</span>
+                    <div class="mini-h" style="color:${p.heading}">${u.miniHeadline}</div>
+                    <p class="mini-p" style="color:${p.ink}">${u.miniBody}</p>
+                    <div class="mini-ctas">
+                      <span class="mini-btn" style="background:${p.ctaBg}; color:${p.ctaText}">${u.miniCta1}</span>
+                      <span class="mini-btn mini-btn-outline" style="background:${p.surface}; color:${p.heading}; border-color:${p.heading}44">${u.miniCta2}</span>
+                    </div>
+                  </div>
+                  <div class="mini-side" style="background:${p.surface}; color:${p.ink}">
+                    <div class="mini-side-title" style="color:${p.heading}">${u.miniSideTitle}</div>
+                    ${u.miniSideItems.map(item => `<div>${item}</div>`).join("")}
+                  </div>
+                </div>
+              </div>
+
+              ${renderSwatches(p.swatches)}
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderSites(sites, intro, isLocal) {
+      const u = UI[currentLang];
+      return `
+        <div class="summary-banner">${intro}</div>
+        <div class="grid-2">
+          ${sites.map(site => `
+            <article class="card">
+              <div class="site-card-head">
+                <div>
+                  <h2 class="site-name">
+                    <a href="${site.url}" target="_blank" rel="noopener noreferrer">${site.name}</a>
+                  </h2>
+                  <div class="card-meta">${t(site.segment)}</div>
+                </div>
+                <span class="pill ${isLocal ? "pill-avoid" : ""}">${t(site.archetype)}</span>
+              </div>
+              <p class="site-fonts"><strong>${u.fontsLabel}:</strong> ${site.fonts}</p>
+              <p class="card-copy">${t(site.verdict)}</p>
+              ${renderSwatches(site.swatches)}
+            </article>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderArchetypes() {
+      const u = UI[currentLang];
+      return `
+        <div class="summary-banner">${u.archetypesIntro}</div>
+        <div class="stack">
+          ${ARCHETYPES.map(a => {
+            const pillClass = a.kind === "avoid" ? "pill-avoid" : (a.kind === "warn" ? "pill-warn" : "");
+            return `
+              <article class="card">
+                <div class="site-card-head">
+                  <h2>${t(a.title)}</h2>
+                  <span class="pill ${pillClass}">${t(a.status)}</span>
+                </div>
+                <p class="archetype-examples">${a.examples}</p>
+                <p class="card-copy">${t(a.note)}</p>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const u = UI[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = u.docTitle;
+      document.getElementById("announcement-text").textContent = u.announcement;
+      document.getElementById("eyebrow-text").textContent = u.eyebrow;
+      document.getElementById("page-title").textContent = u.title;
+      document.getElementById("page-subtitle").textContent = u.subtitle;
+      document.getElementById("preview-cta").textContent = u.previewCta;
+      document.getElementById("footer-left").textContent = u.footerLeft;
+      document.getElementById("footer-link").textContent = u.footerLink;
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const key = btn.dataset.tab;
+        btn.textContent = u.tabs[key];
+        btn.setAttribute("aria-selected", key === currentTab ? "true" : "false");
+      });
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.setAttribute("aria-pressed", btn.dataset.lang === currentLang ? "true" : "false");
+      });
+
+      const el = document.getElementById("content");
+      if (currentTab === "katerina") el.innerHTML = renderTop3();
+      else if (currentTab === "national") el.innerHTML = renderSites(NATIONAL_SITES, u.nationalIntro, false);
+      else if (currentTab === "local") el.innerHTML = renderSites(LOCAL_SITES, u.localIntro, true);
+      else el.innerHTML = renderArchetypes();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentTab = btn.dataset.tab;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentLang = btn.dataset.lang;
+        renderAll();
+      });
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

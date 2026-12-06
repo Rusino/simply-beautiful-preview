@@ -136,7 +136,7 @@
               <button type="button" class="icon-close" data-close-notes aria-label="Close redesign notes">×</button>
             </div>
             <p>This 4-page prototype preserves Katerina's real photos, credentials, services, and prices while fixing the friction found on the live GoDaddy site (unified phone number <strong>(919) 210-2025</strong>, Morrisville + Cary NAP clarity, embedded map, typo &amp; policy wording fixes, mobile intake form, and zero template placeholders).</p>
-            <p style="margin-bottom:6px;color:var(--ink-obsidian);font-weight:500;">4 items to plug in before publishing live:</p>
+            <p style="margin-bottom:6px;color:var(--pine-deep);font-weight:500;">4 items to plug in before publishing live:</p>
             <ol>
               <li><strong>Connect Online Booking + $100 Deposit:</strong> Point the "Book Appointment" button in <code>app.js</code> / HTML to a real Square Appointments, Vagaro, or GlossGenius booking link so clients pay the $100 deposit at 11 PM without texting back and forth.</li>
               <li><strong>Confirm Starting Aesthetics Pricing:</strong> Add per-unit Botox/Dysport rates, starting Dermal/Lip Filler prices, and PRP / PDO Thread starting ranges on <code>services.html</code> once Katerina confirms her current rates.</li>
@@ -356,6 +356,10 @@
   // 7. Online Client Intake Form (prep-and-forms.html)
   const intakeForm = document.getElementById('intake-form');
   const intakeDone = document.getElementById('intake-done');
+  const intakeDate = document.getElementById('in-date');
+  if (intakeDate) {
+    intakeDate.value = new Date().toISOString().split('T')[0];
+  }
   if (intakeForm && intakeDone) {
     intakeForm.addEventListener('submit', (e) => {
       e.preventDefault();
