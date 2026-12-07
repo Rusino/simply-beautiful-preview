@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Phone Preview — Simply Beautiful by Katerina</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-alabaster: #F7F6F4;
+      --bg-eucalyptus: #E5EAE8;
+      --bg-white: #FFFFFF;
+      --ink-charcoal: #212526;
+      --ink-muted: #4C5A56;
+      --pine-deep: #10312B;
+      --pine-hover: #0B241F;
+      --lavender-accent: #C4C7E6;
+      --lavender-soft: #E9EAF6;
+      --lavender-border: #9FA4D1;
+      --hairline: #D6DDD9;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg-alabaster);
+      color: var(--ink-charcoal);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-bar {
+      background: var(--bg-white);
+      border-bottom: 1.5px solid var(--lavender-accent);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .top-bar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--pine-deep);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      border: 1px solid var(--lavender-accent);
+      color: var(--pine-deep);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-white);
+      color: var(--pine-deep);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      background: var(--lavender-soft);
+      border-color: var(--lavender-accent);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--lavender-soft);
+      border: 1px solid var(--lavender-accent);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--pine-deep);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--pine-deep);
+      color: var(--bg-white);
+    }
+
+    .workspace {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+      display: grid;
+      grid-template-columns: auto minmax(320px, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* Phone simulator column */
+    .phone-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      max-width: 440px;
+    }
+
+    .page-tab,
+    .size-tab {
+      border: 1px solid var(--hairline);
+      background: var(--bg-white);
+      color: var(--pine-deep);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .page-tab:hover,
+    .size-tab:hover {
+      background: var(--lavender-soft);
+      border-color: var(--lavender-accent);
+    }
+
+    .page-tab.active {
+      background: var(--pine-deep);
+      border-color: var(--pine-deep);
+      color: var(--bg-white);
+    }
+
+    .size-tab.active {
+      background: var(--lavender-soft);
+      border-color: var(--lavender-border);
+      font-weight: 600;
+    }
+
+    .phone-bezel {
+      background: #17201E;
+      border-radius: 44px;
+      padding: 13px;
+      box-shadow:
+        0 26px 60px rgba(16, 49, 43, 0.22),
+        0 0 0 2px #2B3A36,
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      transition: width 0.22s ease;
+    }
+
+    .phone-screen-wrap {
+      background: var(--bg-alabaster);
+      border-radius: 32px;
+      overflow: hidden;
+      width: 390px;
+      display: flex;
+      flex-direction: column;
+      transition: width 0.22s ease;
+    }
+
+    .phone-bezel.compact .phone-screen-wrap {
+      width: 360px;
+    }
+
+    .phone-status {
+      background: var(--lavender-accent);
+      color: var(--pine-deep);
+      padding: 8px 18px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      user-select: none;
+    }
+
+    .phone-notch {
+      width: 84px;
+      height: 18px;
+      border-radius: 999px;
+      background: #17201E;
+    }
+
+    .phone-url-bar {
+      background: #EFEFF7;
+      border-bottom: 1px solid var(--lavender-accent);
+      padding: 5px 14px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .phone-iframe {
+      width: 100%;
+      height: 760px;
+      border: 0;
+      display: block;
+      background: var(--bg-alabaster);
+    }
+
+    .phone-bezel.compact .phone-iframe {
+      height: 710px;
+    }
+
+    .phone-hint {
+      font-size: 13px;
+      color: var(--ink-muted);
+      text-align: center;
+      max-width: 400px;
+      margin: 0;
+    }
+
+    /* Info panel column */
+    .info-card {
+      background: var(--bg-white);
+      border: 1px solid var(--hairline);
+      border-top: 3px solid var(--lavender-accent);
+      border-radius: 14px;
+      padding: 28px 30px;
+      box-shadow: 0 12px 32px rgba(16, 49, 43, 0.05);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--lavender-soft);
+      border: 1px solid var(--lavender-accent);
+      color: var(--pine-deep);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 2.8vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--pine-deep);
+      margin: 0 0 12px;
+    }
+
+    .lead {
+      color: var(--ink-muted);
+      margin: 0 0 20px;
+      font-size: 15.5px;
+    }
+
+    .single-site-note {
+      background: var(--lavender-soft);
+      border: 1px solid var(--lavender-accent);
+      border-left: 4px solid var(--lavender-border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: 14px;
+      color: var(--ink-charcoal);
+    }
+
+    .single-site-note strong {
+      color: var(--pine-deep);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feature-list li {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #ECEAE4;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    .feature-list li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .feature-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--pine-deep);
+      color: var(--bg-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .feature-list strong {
+      color: var(--pine-deep);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--pine-deep);
+      color: var(--bg-white);
+    }
+
+    .btn-primary:hover {
+      background: var(--pine-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-white);
+      color: var(--pine-deep);
+      border-color: rgba(16, 49, 43, 0.28);
+    }
+
+    .btn-secondary:hover {
+      background: var(--lavender-soft);
+      border-color: var(--pine-deep);
+    }
+
+    .real-phone-banner {
+      display: none;
+      background: var(--lavender-soft);
+      border: 1.5px solid var(--lavender-accent);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .real-phone-banner h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      color: var(--pine-deep);
+      margin: 0 0 8px;
+    }
+
+    [data-lang-block] { display: none; }
+    body[data-lang="ru"] [data-lang-block="ru"] { display: block; }
+    body[data-lang="en"] [data-lang-block="en"] { display: block; }
+    body[data-lang="ru"] [data-lang-inline="ru"] { display: inline; }
+    body[data-lang="ru"] [data-lang-inline="en"] { display: none; }
+    body[data-lang="en"] [data-lang-inline="en"] { display: inline; }
+    body[data-lang="en"] [data-lang-inline="ru"] { display: none; }
+
+    @media (max-width: 940px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .info-card {
+        width: 100%;
+        max-width: 640px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .top-bar-inner {
+        padding: 10px 16px;
+        gap: 10px;
+      }
+      .brand-lockup {
+        gap: 8px;
+      }
+      .brand-title {
+        font-size: 19px;
+        white-space: nowrap;
+      }
+      .brand-badge {
+        white-space: nowrap;
+        font-size: 11px;
+        padding: 3px 9px;
+      }
+      .workspace {
+        padding: 18px 16px 40px;
+        gap: 20px;
+      }
+      .phone-stage {
+        display: none;
+      }
+      .real-phone-banner {
+        display: block;
+      }
+      .info-card {
+        padding: 20px 18px;
+      }
+      .cta-row .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body data-lang="ru">
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="index.html" class="brand-lockup">
+        <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#10312B"/>
+          <path d="M11 26C16 26 20 21 20 12C20 21 24 26 29 26" stroke="#F7F6F4" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="20" cy="27.5" r="1.85" fill="#C4C7E6"/>
+        </svg>
+        <span class="brand-title">Simply Beautiful</span>
+        <span class="brand-badge">
+          <span data-lang-inline="ru">Превью для телефона</span>
+          <span data-lang-inline="en">Phone Preview</span>
+        </span>
+      </a>
+
+      <div class="top-controls">
+        <a href="index.html" class="nav-link">
+          <span data-lang-inline="ru">Версия для компьютера</span>
+          <span data-lang-inline="en">Desktop Version</span>
+        </a>
+        <a href="medspa-color-trends-2026.html" class="nav-link">
+          <span data-lang-inline="ru">Палитра 2026</span>
+          <span data-lang-inline="en">2026 Palette Study</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-set-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="phone-stage" aria-label="Interactive phone preview">
+      <div class="stage-toolbar" role="tablist" aria-label="Choose page">
+        <button type="button" class="page-tab active" data-page="index.html" role="tab" aria-selected="true">
+          <span data-lang-inline="ru">Главная</span><span data-lang-inline="en">Home</span>
+        </button>
+        <button type="button" class="page-tab" data-page="services.html" role="tab" aria-selected="false">
+          <span data-lang-inline="ru">Услуги и цены</span><span data-lang-inline="en">Services</span>
+        </button>
+        <button type="button" class="page-tab" data-page="gallery.html" role="tab" aria-selected="false">
+          <span data-lang-inline="ru">Галерея</span><span data-lang-inline="en">Gallery</span>
+        </button>
+        <button type="button" class="page-tab" data-page="prep-and-forms.html" role="tab" aria-selected="false">
+          <span data-lang-inline="ru">Подготовка и анкета</span><span data-lang-inline="en">Prep &amp; Forms</span>
+        </button>
+      </div>
+
+      <div class="stage-toolbar" aria-label="Phone screen width">
+        <button type="button" class="size-tab active" data-size="standard">iPhone · 390 px</button>
+        <button type="button" class="size-tab" data-size="compact">Android · 360 px</button>
+      </div>
+
+      <div id="phone-bezel" class="phone-bezel">
+        <div class="phone-screen-wrap">
+          <div class="phone-status" aria-hidden="true">
+            <span>9:41</span>
+            <span class="phone-notch"></span>
+            <span>5G · 100%</span>
+          </div>
+          <div id="phone-url" class="phone-url-bar">simplybeautifulbykaterina.com</div>
+          <iframe
+            id="phone-frame"
+            class="phone-iframe"
+            src="index.html"
+            title="Live interactive phone view of Simply Beautiful by Katerina">
+          </iframe>
+        </div>
+      </div>
+
+      <p class="phone-hint">
+        <span data-lang-inline="ru">Это живой сайт внутри экрана телефона: можно прокручивать, нажимать «Menu», «Book Now», «Text Katerina», смотреть галерею и проверять анкету.</span>
+        <span data-lang-inline="en">Live interactive site inside the phone screen: scroll, tap Menu, Book Now, Text Katerina, filter the gallery, or test the intake form.</span>
+      </p>
+    </section>
+
+    <aside class="info-card">
+      <div class="real-phone-banner">
+        <div data-lang-block="ru">
+          <h2>Вы уже открыли эту страницу с телефона</h2>
+          <p style="margin:0 0 14px;color:var(--ink-muted);">Нажмите кнопку ниже, чтобы посмотреть настоящий мобильный сайт на весь экран — без декоративной рамки.</p>
+          <a href="index.html" class="btn btn-primary" style="width:100%;">Открыть сайт на весь экран →</a>
+        </div>
+        <div data-lang-block="en">
+          <h2>You are already on a phone</h2>
+          <p style="margin:0 0 14px;color:var(--ink-muted);">Tap below to test the real mobile site full-screen without a preview frame.</p>
+          <a href="index.html" class="btn btn-primary" style="width:100%;">Open Full-Screen Mobile Site →</a>
+        </div>
+      </div>
+
+      <div data-lang-block="ru">
+        <span class="eyebrow">● Мобильная версия для клиенток</span>
+        <h1>Как сайт выглядит и работает на телефоне</h1>
+        <p class="lead">Большинство клиенток открывают ссылку из SMS, Google Maps или Instagram прямо со смартфона. Здесь показано, как тот же сайт перестраивается под экран iPhone и Android.</p>
+
+        <div class="single-site-note">
+          <strong>Один сайт — без двойной поддержки</strong>
+          Сыну Катерины не нужно вести две разные версии: это один и тот же адаптивный сайт, который на компьютере показывает широкую вёрстку, а на телефоне автоматически включает мобильный режим.
+        </div>
+
+        <ul class="feature-list">
+          <li>
+            <span class="feature-num">1</span>
+            <div><strong>Закреплённая нижняя панель «Text Katerina» и «Book Now»</strong>Главные кнопки всегда под большим пальцем на всех 4 страницах — не нужно искать контакты при прокрутке.</div>
+          </li>
+          <li>
+            <span class="feature-num">2</span>
+            <div><strong>Понятная кнопка «☰ Menu» вместо загадочных трёх полосок</strong>Подписанное меню сразу понятно даже тем, кто редко пользуется сайтами с телефона; при открытии меняется на «Close».</div>
+          </li>
+          <li>
+            <span class="feature-num">3</span>
+            <div><strong>Портрет Катерины и опыт RN сразу на первом экране</strong>Клиентка мгновенно видит живое лицо мастера и кнопки записи, не пролистывая длинный текст.</div>
+          </li>
+          <li>
+            <span class="feature-num">4</span>
+            <div><strong>И «Написать SMS», и «Позвонить» + кнопка копирования текста</strong>Отдельные ссылки <code>sms:</code> и <code>tel:</code> с пояснением, что SMS быстрее; а если телефон не подставит готовый текст записи сам, его можно скопировать в один тап.</div>
+          </li>
+          <li>
+            <span class="feature-num">5</span>
+            <div><strong>Крупные поля 16 px — без скачков масштаба на iPhone</strong>Поля анкеты и формы записи не вызывают принудительного зума в Safari на iPhone, а кнопки на первом экране растянуты на всю ширину для удобного нажатия.</div>
+          </li>
+          <li>
+            <span class="feature-num">6</span>
+            <div><strong>Никаких перекрывающих плашек поверх контента</strong>Заметки для Катерины и сына на телефоне убраны в футер, чтобы не закрывать текст, цены, фото до/после и чекбоксы.</div>
+          </li>
+        </ul>
+
+        <div class="cta-row">
+          <a href="index.html" class="btn btn-primary">Открыть десктопную версию →</a>
+          <a href="medspa-color-trends-2026.html" class="btn btn-secondary">Сравнение палитр 2026</a>
+        </div>
+      </div>
+
+      <div data-lang-block="en">
+        <span class="eyebrow">● Mobile-First Client Experience</span>
+        <h1>How the Site Works on a Client's Phone</h1>
+        <p class="lead">Most beauty and medspa clients open links from Google Maps, Instagram, or a friend's text right on their phone. This preview shows the exact phone experience on iPhone and Android.</p>
+
+        <div class="single-site-note">
+          <strong>One single website — zero duplicate maintenance</strong>
+          There is no separate mobile codebase to update. This is the exact same responsive site: wide editorial layout on desktop, and a simplified thumb-friendly layout automatically on phones.
+        </div>
+
+        <ul class="feature-list">
+          <li>
+            <span class="feature-num">1</span>
+            <div><strong>Always-Visible Bottom Bar (Text Katerina + Book Now)</strong>The two key actions stay within easy thumb reach on every page as clients scroll.</div>
+          </li>
+          <li>
+            <span class="feature-num">2</span>
+            <div><strong>Clearly Labeled "☰ Menu" Button</strong>Spelled-out navigation avoids confusion for less tech-savvy visitors and clearly switches to "Close" when opened.</div>
+          </li>
+          <li>
+            <span class="feature-num">3</span>
+            <div><strong>Katerina's Portrait &amp; RN Credentials Above the Fold</strong>Clients immediately see a warm portrait of Katerina Obert, RN alongside the main booking and texting buttons — no long scroll required.</div>
+          </li>
+          <li>
+            <span class="feature-num">4</span>
+            <div><strong>Both Text (SMS) and Call Links + One-Tap Copy Fallback</strong>Platform-aware SMS links work cleanly on iPhone and Android, paired with a tap-to-call option and a one-tap "Copy Message Text" backup button.</div>
+          </li>
+          <li>
+            <span class="feature-num">5</span>
+            <div><strong>16 px Form Inputs (No iPhone Safari Auto-Zoom)</strong>Every input, dropdown, and textarea stays at 16 px with full-width primary buttons so typing and tapping feel calm and predictable.</div>
+          </li>
+          <li>
+            <span class="feature-num">6</span>
+            <div><strong>Zero Floating Overlays Blocking Content</strong>Preview notes move cleanly into the footer on mobile so photos, prices, and form checkboxes are never covered.</div>
+          </li>
+        </ul>
+
+        <div class="cta-row">
+          <a href="index.html" class="btn btn-primary">Open Desktop Version →</a>
+          <a href="medspa-color-trends-2026.html" class="btn btn-secondary">2026 Palette Study</a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const frame = document.getElementById('phone-frame');
+      const urlBar = document.getElementById('phone-url');
+      const bezel = document.getElementById('phone-bezel');
+      const pageTabs = document.querySelectorAll('[data-page]');
+      const sizeTabs = document.querySelectorAll('[data-size]');
+      const langBtns = document.querySelectorAll('[data-set-lang]');
+
+      const labels = {
+        'index.html': 'simplybeautifulbykaterina.com',
+        'services.html': 'simplybeautifulbykaterina.com/services',
+        'gallery.html': 'simplybeautifulbykaterina.com/gallery',
+        'prep-and-forms.html': 'simplybeautifulbykaterina.com/prep-and-forms'
+      };
+
+      function syncTab(file) {
+        const clean = labels[file] ? file : 'index.html';
+        pageTabs.forEach((btn) => {
+          const active = btn.getAttribute('data-page') === clean;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        urlBar.textContent = labels[clean];
+      }
+
+      pageTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-page');
+          frame.src = target;
+          syncTab(target);
+        });
+      });
+
+      frame.addEventListener('load', () => {
+        try {
+          const path = frame.contentWindow.location.pathname;
+          const file = path.split('/').pop() || 'index.html';
+          syncTab(file);
+        } catch (_) {
+          /* ignore cross-origin if opened via file:// */
+        }
+      });
+
+      sizeTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const compact = btn.getAttribute('data-size') === 'compact';
+          bezel.classList.toggle('compact', compact);
+          sizeTabs.forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.getAttribute('data-set-lang');
+          document.body.setAttribute('data-lang', lang);
+          document.documentElement.lang = lang;
+          langBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

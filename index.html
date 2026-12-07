@@ -85,11 +85,12 @@
       </div>
 
       <button type="button" class="mobile-menu-btn" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <line x1="3" y1="7" x2="21" y2="7"/>
           <line x1="3" y1="12" x2="21" y2="12"/>
           <line x1="3" y1="17" x2="21" y2="17"/>
         </svg>
+        <span class="mobile-menu-label">Menu</span>
       </button>
     </div>
 
@@ -103,6 +104,7 @@
       <div class="mobile-nav-ctas">
         <button type="button" class="btn btn-primary" data-book-service="Free Aesthetics Consultation">Book Appointment</button>
         <a href="sms:+19192102025" class="btn btn-secondary">Text (919) 210-2025</a>
+        <a href="tel:+19192102025" class="btn btn-ghost">Call (919) 210-2025</a>
       </div>
     </div>
   </header>
@@ -364,10 +366,14 @@
               <span>9557 Chapel Hill Rd, Suite 203<br />Morrisville, NC 27560</span>
             </li>
             <li>
-              <span class="detail-label">Text / Phone</span>
+              <span class="detail-label">Text / Call</span>
               <span>
-                <a href="sms:+19192102025">(919) 210-2025</a>
-                <span style="display:block;font-size:13px;color:var(--ink-muted);">Please text — Katerina cannot answer calls while with a client.</span>
+                <span class="contact-action-row">
+                  <a href="sms:+19192102025">Text (919) 210-2025</a>
+                  <span aria-hidden="true">·</span>
+                  <a href="tel:+19192102025">Call (919) 210-2025</a>
+                </span>
+                <span style="display:block;font-size:13px;color:var(--ink-muted);margin-top:4px;">Texting is fastest — Katerina cannot answer calls while with a client, and returns voicemails between sessions.</span>
               </span>
             </li>
             <li>
@@ -392,7 +398,7 @@
             A $100 booking fee is required to schedule your appointment and is applied directly toward your treatment total. If you cancel or reschedule with less than 72 hours' notice — or do not attend — the $100 booking fee is non-refundable.
           </div>
 
-          <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;">
+          <div class="studio-ctas" style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;">
             <button type="button" class="btn btn-primary" data-book-service="Free Aesthetics Consultation">Request Appointment</button>
             <a href="prep-and-forms.html" class="btn btn-secondary">Pre-Care &amp; Online Intake Form</a>
           </div>
@@ -421,7 +427,7 @@
       <img id="lb-img" src="assets/images/work-07.jpg" alt="" width="1000" height="1000" />
       <div class="lightbox-bar">
         <span id="lb-caption" style="font-size:14px;color:var(--ink-charcoal);"></span>
-        <button type="button" class="icon-close" data-close-lightbox aria-label="Close image preview">×</button>
+        <button type="button" class="icon-close" data-close-lightbox aria-label="Close image preview">Close ×</button>
       </div>
     </div>
   </div>
@@ -447,6 +453,7 @@
           <div class="footer-heading">Contact</div>
           <ul class="footer-links">
             <li><a href="sms:+19192102025">Text: (919) 210-2025</a></li>
+            <li><a href="tel:+19192102025">Call: (919) 210-2025</a></li>
             <li><a href="mailto:KaterinaObert@gmail.com">KaterinaObert@gmail.com</a></li>
             <li><a href="https://www.instagram.com/Botox.4you/" target="_blank" rel="noopener noreferrer">Instagram @Botox.4you</a></li>
             <li><a href="https://www.instagram.com/simplybeautifulbykaterina/" target="_blank" rel="noopener noreferrer">Instagram @simplybeautifulbykaterina</a></li>
@@ -459,6 +466,24 @@
       </div>
     </div>
   </footer>
+
+  <div class="mobile-action-bar no-print" role="region" aria-label="Quick contact and booking">
+    <a href="sms:+19192102025" class="btn btn-mobile-text">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      Text Katerina
+    </a>
+    <button type="button" class="btn btn-primary" data-book-service="Free Aesthetics Consultation">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="18" rx="2"/>
+        <line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+      Book Now
+    </button>
+  </div>
 
   <script src="assets/app.js"></script>
 </body>

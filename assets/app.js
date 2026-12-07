@@ -3,6 +3,47 @@
   'use strict';
 
   const STUDIO_SMS = '+19192102025';
+  const isAppleMobile =
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  // Use platform-native SMS body separator so pre-filled text works on iOS and Android
+  function buildSmsHref(phone, message) {
+    const sep = isAppleMobile ? '&body=' : '?body=';
+    return `sms:${phone}${sep}${encodeURIComponent(message)}`;
+  }
+
+  function copyWithFeedback(text, btn, defaultLabel) {
+    const showCopied = () => {
+      btn.textContent = 'Copied — Paste in Messages';
+      window.setTimeout(() => {
+        btn.textContent = defaultLabel;
+      }, 2600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(showCopied, () => {
+        fallbackCopy(text, showCopied);
+      });
+    } else {
+      fallbackCopy(text, showCopied);
+    }
+  }
+
+  function fallbackCopy(text, onDone) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      onDone();
+    } finally {
+      document.body.removeChild(ta);
+    }
+  }
   const SERVICE_OPTIONS = [
     'Free Aesthetics Consultation (Botox / Fillers / PRP)',
     'Botox & Dysport',
@@ -31,6 +72,8 @@
     menuBtn.addEventListener('click', () => {
       const open = mobileDrawer.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', String(open));
+      const label = menuBtn.querySelector('.mobile-menu-label');
+      if (label) label.textContent = open ? 'Close' : 'Menu';
     });
   }
 
@@ -48,7 +91,7 @@
                 <span class="eyebrow" style="margin-bottom:4px;"><span class="pip">●</span> Morrisville Studio · By Appointment</span>
                 <h2 id="booking-title" style="font-size:1.75rem;">Request an Appointment</h2>
               </div>
-              <button type="button" class="icon-close" data-close-booking aria-label="Close booking drawer">×</button>
+              <button type="button" class="icon-close" data-close-booking aria-label="Close booking drawer">Close ×</button>
             </div>
 
             <form id="booking-form" class="form-grid" novalidate>
@@ -112,6 +155,8 @@
               </div>
               <div style="display:flex;flex-direction:column;gap:10px;">
                 <a id="bk-sms-link" href="sms:+19192102025" class="btn btn-primary">Send Pre-Filled Text to (919) 210-2025</a>
+                <button type="button" id="bk-copy-btn" class="btn btn-secondary">Copy Message Text</button>
+                <a href="tel:+19192102025" class="btn btn-ghost">Or Call (919) 210-2025</a>
                 <button type="button" class="btn btn-secondary" data-reset-booking>Modify Request</button>
               </div>
               <p style="font-size:13px;margin-top:14px;">
@@ -133,7 +178,7 @@
                 <span class="eyebrow" style="margin-bottom:4px;"><span class="pip">●</span> Launch Checklist</span>
                 <h2 id="notes-title" style="font-size:1.7rem;">Redesign Notes for Katerina &amp; Son</h2>
               </div>
-              <button type="button" class="icon-close" data-close-notes aria-label="Close redesign notes">×</button>
+              <button type="button" class="icon-close" data-close-notes aria-label="Close redesign notes">Close ×</button>
             </div>
             <p>This 4-page prototype preserves Katerina's real photos, credentials, services, and prices while fixing the friction found on the live GoDaddy site (unified phone number <strong>(919) 210-2025</strong>, Morrisville + Cary NAP clarity, embedded map, typo &amp; policy wording fixes, mobile intake form, and zero template placeholders).</p>
             <p style="margin-bottom:6px;color:var(--pine-deep);font-weight:500;">4 items to plug in before publishing live:</p>
@@ -149,6 +194,14 @@
           </div>
         </div>`;
       document.body.insertAdjacentHTML('beforeend', notesHtml);
+    }
+
+    const footerBottom = document.querySelector('.footer-bottom');
+    if (footerBottom && !footerBottom.querySelector('.footer-notes-btn')) {
+      footerBottom.insertAdjacentHTML(
+        'beforeend',
+        '<button type="button" class="footer-notes-btn no-print" data-open-notes>Notes for Katerina &amp; Son</button>'
+      );
     }
   }
 
@@ -206,6 +259,16 @@
     }
   });
 
+  let lastBookingSmsText = '';
+  const bkCopyBtn = document.getElementById('bk-copy-btn');
+  if (bkCopyBtn) {
+    bkCopyBtn.addEventListener('click', () => {
+      if (lastBookingSmsText) {
+        copyWithFeedback(lastBookingSmsText, bkCopyBtn, 'Copy Message Text');
+      }
+    });
+  }
+
   if (bookingForm) {
     bookingForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -230,10 +293,8 @@
       const summary = `${name} (${phone}) — ${svc} on ${day}, ${win}.`;
       document.getElementById('bk-summary-text').textContent = summary;
 
-      const smsBody = encodeURIComponent(
-        `Hi Katerina! I'd like to book: ${svc}. Preferred time: ${day} (${win}). Name: ${name}, Email: ${email}.${notes ? ' Notes: ' + notes : ''}`
-      );
-      document.getElementById('bk-sms-link').href = `sms:${STUDIO_SMS}?&body=${smsBody}`;
+      lastBookingSmsText = `Hi Katerina! I'd like to book: ${svc}. Preferred time: ${day} (${win}). Name: ${name}, Email: ${email}.${notes ? ' Notes: ' + notes : ''}`;
+      document.getElementById('bk-sms-link').href = buildSmsHref(STUDIO_SMS, lastBookingSmsText);
 
       bookingForm.hidden = true;
       bookingConfirm.hidden = false;
@@ -378,10 +439,13 @@
       err.hidden = true;
       document.getElementById('intake-summary').textContent =
         `Completed for ${fullName} (${phone}) — ${service}. Signed: "${sig}".`;
-      const smsMsg = encodeURIComponent(
-        `Hi Katerina, I completed my online intake & consent form for ${service}. Name: ${fullName}, Phone: ${phone}.`
-      );
-      document.getElementById('intake-sms-btn').href = `sms:${STUDIO_SMS}?&body=${smsMsg}`;
+      let lastIntakeSmsText = `Hi Katerina, I completed my online intake & consent form for ${service}. Name: ${fullName}, Phone: ${phone}.`;
+      document.getElementById('intake-sms-btn').href = buildSmsHref(STUDIO_SMS, lastIntakeSmsText);
+      const intakeCopyBtn = document.getElementById('intake-copy-btn');
+      if (intakeCopyBtn) {
+        intakeCopyBtn.onclick = () =>
+          copyWithFeedback(lastIntakeSmsText, intakeCopyBtn, 'Copy Text');
+      }
       intakeDone.hidden = false;
       intakeDone.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });

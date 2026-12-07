@@ -351,14 +351,24 @@ p {
 .mobile-menu-btn {
   display: none;
   background: var(--bg-white);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--lavender-accent);
+  border-radius: var(--radius-pill);
   min-width: 44px;
   min-height: 44px;
+  padding: 0 14px;
+  gap: 7px;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   color: var(--pine-deep);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mobile-menu-btn:hover {
+  background: var(--lavender-soft);
+  border-color: var(--lavender-border);
 }
 
 .mobile-nav-drawer {
@@ -548,15 +558,120 @@ p {
 
 @media (max-width: 900px) {
   .hero {
-    padding: 36px 0 48px;
+    padding: 14px 0 36px;
   }
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 14px;
+  }
+  .portrait-frame {
+    order: -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    box-shadow: 0 6px 20px rgba(16, 49, 43, 0.05);
+  }
+  .portrait-frame img {
+    width: 72px;
+    height: 72px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-position: center 15%;
+    flex-shrink: 0;
+    border: 2px solid var(--lavender-accent);
+  }
+  .portrait-caption {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: 0;
+    gap: 2px;
+  }
+  .portrait-caption strong {
+    font-size: 18px;
+    line-height: 1.15;
+  }
+  .portrait-caption span {
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+  .hero .eyebrow {
+    margin-bottom: 10px;
+    font-size: 12px;
+    padding: 4px 12px;
+  }
+  .hero h1 {
+    font-size: clamp(1.78rem, 7.2vw, 2.25rem);
+    line-height: 1.12;
+  }
+  .hero-lead {
+    font-size: 15.5px;
+    line-height: 1.5;
+    margin: 10px 0 16px;
+  }
+  .hero-ctas {
+    margin-bottom: 22px;
   }
   .trust-strip {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
+    padding-top: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .announcement-bar {
+    font-size: 11.5px;
+    letter-spacing: 0;
+  }
+  .announcement-inner {
+    min-height: 30px;
+    padding: 4px 12px;
+  }
+  .header-inner {
+    min-height: 64px;
+    gap: 10px;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+  .brand-name {
+    font-size: 19px;
+  }
+  .brand-sub {
+    font-size: 11.5px;
+  }
+  .hero-ctas,
+  .studio-ctas {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .hero-ctas .btn,
+  .studio-ctas .btn {
+    width: 100%;
+    min-height: 48px;
+    font-size: 16px;
+    white-space: normal;
+    text-align: center;
+  }
+  .hero-ctas .btn-ghost {
+    background-color: var(--lavender-soft);
+    border-color: var(--lavender-accent);
+  }
+  .btn-sm {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .filter-chip {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  .service-aside .btn {
+    width: 100%;
+    min-height: 46px;
+    font-size: 15px;
   }
 }
 
@@ -996,19 +1111,19 @@ p {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 12px 14px;
+  padding: 13px 14px;
   background: var(--bg-white);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-sm);
   cursor: pointer;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-charcoal);
 }
 
 .check-item input {
-  margin-top: 3px;
-  width: 17px;
-  height: 17px;
+  margin-top: 2px;
+  width: 20px;
+  height: 20px;
   accent-color: var(--pine-deep);
   flex-shrink: 0;
 }
@@ -1146,14 +1261,14 @@ p {
 .field select,
 .field textarea {
   width: 100%;
-  min-height: 44px;
+  min-height: 46px;
   padding: 10px 12px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-sm);
   background: var(--bg-white);
   color: var(--ink-charcoal);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .field textarea {
@@ -1262,14 +1377,22 @@ p {
 }
 
 .icon-close {
-  min-width: 40px;
-  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
   background: var(--bg-white);
   color: var(--pine-deep);
-  font-size: 18px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .icon-close:hover {
@@ -1349,6 +1472,75 @@ p {
   background: var(--pine-secondary);
 }
 
+.footer-notes-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--lavender-accent);
+  background: var(--lavender-soft);
+  color: var(--pine-deep);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contact-action-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.mobile-action-bar {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .owner-notes-pill {
+    display: none;
+  }
+  .footer-notes-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-action-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 115;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(10px);
+    border-top: 2px solid var(--lavender-accent);
+    box-shadow: 0 -6px 24px rgba(16, 49, 43, 0.12);
+  }
+  .mobile-action-bar .btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .mobile-action-bar .btn-mobile-text {
+    background: var(--lavender-soft);
+    color: var(--pine-deep);
+    border-color: var(--lavender-accent);
+  }
+  .site-footer {
+    padding-bottom: 108px;
+  }
+}
+
 .notes-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1391,6 +1583,8 @@ p {
   .site-header,
   .site-footer,
   .owner-notes-pill,
+  .footer-notes-btn,
+  .mobile-action-bar,
   .no-print {
     display: none !important;
   }
